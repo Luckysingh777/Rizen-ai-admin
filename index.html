@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIZEN X AI ADMIN</title>
+    <!-- Updated font imports to include El Messiri for a premium feel -->
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            /* Refined color palette for a darker, premium look */
+            --primary: #5a2e8e;
+            --primary-light: #7b4ad6;
+            --secondary: #00e0ff;
+            --dark: #09091a;
+            --darker: #0c0c1e;
+            --light: #f0f4f8;
+            --danger: #e63946;
+            --warning: #ffb703;
+            --success: #2ec4b6;
+            --card-bg: rgba(26, 26, 46, 0.6);
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            /* More subtle and dynamic background gradients */
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(90, 46, 142, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 224, 255, 0.15) 0%, transparent 40%);
+            overflow-x: hidden;
+            transition: background-color 0.5s ease;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            /* Changed font to El Messiri for a more premium look */
+            font-family: 'El Messiri', sans-serif;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1.5px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+        }
+        
+        .box {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            /* Enhanced glassmorphism effect */
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        .box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .box-title {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            color: var(--secondary);
+            /* Changed font to El Messiri */
+            font-family: 'El Messiri', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 0 5px rgba(0, 224, 255, 0.2);
+        }
+        
+        .box-title i {
+            font-size: 1.5rem;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background-color: rgba(12, 12, 30, 0.5);
+            color: var(--light);
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 4px rgba(90, 46, 142, 0.3);
+        }
+        
+        button {
+            padding: 16px 28px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #ff6f7a);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #ff6f7a, var(--danger));
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-box {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 30px 15px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(90, 46, 142, 0.15), rgba(0, 224, 255, 0.1));
+            border: 1px solid rgba(90, 46, 142, 0.2);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .stat-value {
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 5px;
+            /* Changed font to El Messiri */
+            font-family: 'El Messiri', sans-serif;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(0, 224, 255, 0.5);
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .keys-list {
+            margin-top: 25px;
+        }
+
+        .keys-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .key-item {
+            background: rgba(12, 12, 30, 0.5);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .key-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            border-color: rgba(90, 46, 142, 0.3);
+        }
+        
+        .key-info {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .key-value {
+            font-weight: 600;
+            color: var(--secondary);
+            word-break: break-all;
+            /* Changed font to El Messiri */
+            font-family: 'El Messiri', sans-serif;
+            letter-spacing: 1.5px;
+            font-size: 1.2rem;
+        }
+        
+        .key-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-active {
+            background-color: rgba(46, 196, 182, 0.15);
+            color: var(--success);
+            border-color: rgba(46, 196, 182, 0.3);
+        }
+        
+        .status-inactive {
+            background-color: rgba(230, 57, 70, 0.15);
+            color: var(--danger);
+            border-color: rgba(230, 57, 70, 0.3);
+        }
+        
+        .key-validity {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            margin-top: 5px;
+            letter-spacing: 0.5px;
+        }
+        
+        .key-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-sm {
+            padding: 12px 20px;
+            font-size: 0.9rem;
+            border-radius: 10px;
+        }
+        
+        .btn-adjust {
+            background: rgba(255, 183, 3, 0.15);
+            color: var(--warning);
+            border: 1px solid rgba(255, 183, 3, 0.3);
+        }
+        
+        .btn-adjust:hover {
+            background: rgba(255, 183, 3, 0.25);
+        }
+        
+        .btn-deactivate {
+            background: rgba(230, 57, 70, 0.15);
+            color: var(--danger);
+            border: 1px solid rgba(230, 57, 70, 0.3);
+        }
+        
+        .btn-deactivate:hover {
+            background: rgba(230, 57, 70, 0.25);
+        }
+        
+        .btn-activate {
+            background: rgba(46, 196, 182, 0.15);
+            color: var(--success);
+            border: 1px solid rgba(46, 196, 182, 0.3);
+        }
+        
+        .btn-activate:hover {
+            background: rgba(46, 196, 182, 0.25);
+        }
+        
+        .btn-delete {
+            background: rgba(113, 128, 150, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(113, 128, 150, 0.2);
+        }
+        
+        .btn-delete:hover {
+            background: rgba(113, 128, 150, 0.2);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease-out;
+            /* Helps with GPU acceleration */
+            will-change: opacity;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: var(--darker);
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            will-change: transform, opacity;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .modal-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            /* Changed font to El Messiri */
+            font-family: 'El Messiri', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 25px;
+        }
+        
+        .btn-cancel {
+            background: rgba(113, 128, 150, 0.15);
+            color: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(113, 128, 150, 0.3);
+        }
+        
+        .btn-cancel:hover {
+            background: rgba(113, 128, 150, 0.25);
+        }
+        
+        /* Floating animation for the main container */
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Glowing effect for important elements */
+        .glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 5px rgba(90, 46, 142, 0.5); }
+            to { box-shadow: 0 0 20px rgba(90, 46, 142, 0.8); }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .stats-container {
+                flex-direction: column;
+            }
+            
+            .stat-box {
+                min-width: 100%;
+            }
+            
+            .key-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .key-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .box {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container floating">
+        <h1>RIZEN X AI ADMIN</h1>
+        
+        <!-- Key Generation Box -->
+        <div class="box">
+            <h2 class="box-title"><i class="fas fa-key"></i> Generate New License Key</h2>
+            <div class="input-group">
+                <label for="key-input">Enter Key (Leave blank to generate)</label>
+                <input type="text" id="key-input" placeholder="PROBANTA-X-XXXXX">
+            </div>
+            <div class="input-group">
+                <label for="validity-value">Enter Validity Duration</label>
+                <input type="number" id="validity-value" placeholder="Enter number">
+            </div>
+            <div class="input-group">
+                <label for="validity-unit">Select Validity Unit</label>
+                <select id="validity-unit">
+                    <option value="minutes">Minutes</option>
+                    <option value="hours">Hours</option>
+                    <option value="days">Days</option>
+                    <option value="months">Months</option>
+                    <option value="permanent">Permanent</option>
+                </select>
+            </div>
+            <button id="generate-btn" class="btn-primary glow">
+                <i class="fas fa-bolt"></i> Generate Key
+            </button>
+        </div>
+        
+        <!-- Stats Box -->
+        <div class="box">
+            <h2 class="box-title"><i class="fas fa-chart-bar"></i> License Statistics</h2>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-value" id="total-keys">0</div>
+                    <div class="stat-label">Total Keys</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="active-keys">0</div>
+                    <div class="stat-label">Active Keys</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="inactive-keys">0</div>
+                    <div class="stat-label">Inactive Keys</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Keys List Box -->
+        <div class="box">
+            <!-- Updated header with a "Delete All" button -->
+            <div class="keys-list-header">
+                <h2 class="box-title" style="margin-bottom: 0;"><i class="fas fa-list"></i> License Key Management</h2>
+                <button id="deleteAllBtn" class="btn-sm btn-danger">
+                    <i class="fas fa-trash-alt"></i> Delete All
+                </button>
+            </div>
+            <div class="keys-list" id="keys-list">
+                <!-- Keys will be dynamically added here by JavaScript -->
+                <div style="text-align: center; color: rgba(255,255,255,0.5); padding: 20px;">
+                    <i class="fas fa-key" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                    <p>No license keys found</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Adjust Validity Modal -->
+    <div class="modal" id="adjust-modal">
+        <div class="modal-content">
+            <h3 class="modal-title"><i class="fas fa-clock"></i> Adjust Key Validity</h3>
+            <div class="input-group">
+                <label for="adjust-validity">Enter New Validity Duration</label>
+                <input type="number" id="adjust-validity" placeholder="Enter number">
+            </div>
+            <div class="input-group">
+                <label for="adjust-unit">Select Validity Unit</label>
+                <select id="adjust-unit">
+                    <option value="minutes">Minutes</option>
+                    <option value="hours">Hours</option>
+                    <option value="days">Days</option>
+                    <option value="months">Months</option>
+                    <option value="permanent">Permanent</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" id="cancel-adjust">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button class="btn-adjust" id="confirm-adjust">
+                    <i class="fas fa-check"></i> Update Validity
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Activate Key Modal -->
+    <div class="modal" id="activate-modal">
+        <div class="modal-content">
+            <h3 class="modal-title"><i class="fas fa-power-off"></i> Activate License Key</h3>
+            <div class="input-group">
+                <label for="activate-validity">Enter Validity Duration</label>
+                <input type="number" id="activate-validity" placeholder="Enter number">
+            </div>
+            <div class="input-group">
+                <label for="activate-unit">Select Validity Unit</label>
+                <select id="activate-unit">
+                    <option value="minutes">Minutes</option>
+                    <option value="hours">Hours</option>
+                    <option value="days">Days</option>
+                    <option value="months">Months</option>
+                    <option value="permanent">Permanent</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" id="cancel-activate">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button class="btn-activate" id="confirm-activate">
+                    <i class="fas fa-check"></i> Activate Key
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="delete-modal">
+        <div class="modal-content">
+            <h3 class="modal-title"><i class="fas fa-exclamation-triangle"></i> Delete License Key</h3>
+            <p style="color: rgba(255,255,255,0.7); line-height: 1.6;">Are you sure you want to permanently delete this license key? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="btn-cancel" id="cancel-delete">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button class="btn-delete" id="confirm-delete">
+                    <i class="fas fa-trash"></i> Delete Permanently
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete All Confirmation Modal -->
+    <div class="modal" id="delete-all-modal">
+        <div class="modal-content">
+            <h3 class="modal-title"><i class="fas fa-exclamation-triangle"></i> Delete All License Keys</h3>
+            <p style="color: rgba(255,255,255,0.7); line-height: 1.6;">Are you absolutely sure you want to permanently delete ALL license keys? This action cannot be undone and will erase all data.</p>
+            <div class="modal-actions">
+                <button class="btn-cancel" id="cancel-deleteAll">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button class="btn-danger" id="confirm-deleteAll">
+                    <i class="fas fa-trash-alt"></i> Delete All
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div id="toast" style="position: fixed; bottom: 30px; right: 30px; background: var(--primary); color: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); z-index: 1000; display: none; align-items: center; gap: 10px; border-left: 4px solid var(--secondary);">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Operation successful</span>
+    </div>
+    
+    <script type="module">
+        // Firebase SDK Imports
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, collection, onSnapshot, addDoc, updateDoc, doc, deleteDoc, Timestamp, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDaKEkMkYHF9IYnUgWT7l9FNZgFTtepzhQ",
+            authDomain: "pheonixultra-78e4e.firebaseapp.com",
+            projectId: "pheonixultra-78e4e",
+            storageBucket: "pheonixultra-78e4e.firebasestorage.app",
+            messagingSenderId: "28233805431",
+            appId: "1:28233805431:web:e7fb876a1020b85b186072"
+        };
+        
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const keysCollection = collection(db, 'licenseKeys');
+
+        // DOM Elements
+        const keyInput = document.getElementById('key-input');
+        const validityValue = document.getElementById('validity-value');
+        const validityUnit = document.getElementById('validity-unit');
+        const generateBtn = document.getElementById('generate-btn');
+        const deleteAllBtn = document.getElementById('deleteAllBtn'); // New button
+        const keysList = document.getElementById('keys-list');
+        const totalKeysEl = document.getElementById('total-keys');
+        const activeKeysEl = document.getElementById('active-keys');
+        const inactiveKeysEl = document.getElementById('inactive-keys');
+        
+        // Modal elements
+        const adjustModal = document.getElementById('adjust-modal');
+        const activateModal = document.getElementById('activate-modal');
+        const deleteModal = document.getElementById('delete-modal');
+        const deleteAllModal = document.getElementById('delete-all-modal'); // New modal
+
+        // Toast elements
+        const toast = document.getElementById('toast');
+
+        // Store keys data
+        let keys = [];
+        let currentKeyId = null;
+
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-times-circle',
+                warning: 'fa-exclamation-circle'
+            };
+            
+            toast.innerHTML = `<i class="fas ${icons[type]}"></i> <span id="toast-message">${message}</span>`;
+            toast.style.display = 'flex';
+            toast.style.background = type === 'success' ? 'var(--primary-light)' : 
+                                      type === 'error' ? 'var(--danger)' : 'var(--warning)';
+            toast.style.color = type === 'warning' ? '#000' : '#fff';
+            
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Generate a random key with RIZEN-X- prefix and 5 alphanumeric characters
+        function generateRandomKey() {
+            const prefix = "RIZEN-X-";
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            let result = "";
+            for (let i = 0; i < 5; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return prefix + result;
+        }
+
+        // Event listener for key generation
+        generateBtn.addEventListener('click', async () => {
+            const keyValue = keyInput.value.trim() || generateRandomKey();
+            const validity = parseInt(validityValue.value) || 1;
+            const unit = validityUnit.value;
+            
+            if (validity <= 0 && unit !== "permanent") {
+                showToast("Please enter a positive number for validity", "error");
+                return;
+            }
+            
+            let expires = null;
+            if (unit !== "permanent") {
+                const now = new Date();
+                switch (unit) {
+                    case "minutes":
+                        expires = new Date(now.getTime() + validity * 60000);
+                        break;
+                    case "hours":
+                        expires = new Date(now.getTime() + validity * 3600000);
+                        break;
+                    case "days":
+                        expires = new Date(now.getTime() + validity * 86400000);
+                        break;
+                    case "months":
+                        expires = new Date(now.getTime() + validity * 30 * 86400000); // Approximation
+                        break;
+                }
+                expires = Timestamp.fromDate(expires);
+            }
+            
+            try {
+                await addDoc(keysCollection, {
+                    value: keyValue,
+                    validity: unit === "permanent" ? 0 : validity,
+                    unit: unit,
+                    status: "active",
+                    created: Timestamp.now(),
+                    expires: expires
+                });
+                // Reset form
+                keyInput.value = "";
+                validityValue.value = "";
+                validityUnit.value = "days";
+                showToast("License key generated successfully");
+            } catch (e) {
+                console.error("Error adding document: ", e);
+                showToast("Failed to generate key", "error");
+            }
+        });
+
+        // Event listener for the new "Delete All" button
+        deleteAllBtn.addEventListener('click', () => {
+            deleteAllModal.style.display = 'flex';
+        });
+
+        // Event listener for the "confirm" button in the "Delete All" modal
+        document.getElementById('confirm-deleteAll').addEventListener('click', async () => {
+            try {
+                const querySnapshot = await getDocs(keysCollection);
+                const batch = writeBatch(db);
+
+                querySnapshot.forEach((document) => {
+                    batch.delete(document.ref);
+                });
+
+                await batch.commit();
+                deleteAllModal.style.display = 'none';
+                showToast("All license keys deleted successfully");
+            } catch (e) {
+                console.error("Error deleting all documents: ", e);
+                showToast("Failed to delete all keys", "error");
+            }
+        });
+        
+        // Real-time listener for keys collection
+        onSnapshot(keysCollection, (snapshot) => {
+            keys = [];
+            let activeCount = 0;
+            snapshot.forEach((doc) => {
+                const keyData = doc.data();
+                if (keyData.status === 'active') {
+                    activeCount++;
+                }
+                keys.push({ id: doc.id, ...keyData });
+            });
+
+            const total = keys.length;
+            const inactiveCount = total - activeCount;
+
+            totalKeysEl.textContent = total;
+            activeKeysEl.textContent = activeCount;
+            inactiveKeysEl.textContent = inactiveCount;
+
+            renderKeys(keys);
+        });
+
+        // Render all keys
+        function renderKeys(keys) {
+            keysList.innerHTML = "";
+            if (keys.length === 0) {
+                keysList.innerHTML = `
+                    <div style="text-align: center; color: rgba(255,255,255,0.5); padding: 20px;">
+                        <i class="fas fa-key" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                        <p>No license keys found</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            keys.forEach((key) => {
+                const keyItem = document.createElement('div');
+                keyItem.className = 'key-item';
+                keyItem.dataset.id = key.id; // Store ID on the parent element
+                
+                let validityText = "";
+                if (key.unit === "permanent") {
+                    validityText = "Valid for: Permanent";
+                } else {
+                    const expiresDate = key.expires ? new Date(key.expires.seconds * 1000) : null;
+                    const expiresText = expiresDate ? `(Expires: ${formatDate(expiresDate)})` : "";
+                    validityText = `Valid for: ${key.validity} ${key.unit} ${expiresText}`;
+                }
+                
+                const statusBtnText = key.status === "active" ? "Deactivate" : "Activate";
+                const statusBtnClass = key.status === "active" ? "btn-deactivate" : "btn-activate";
+                const statusIcon = key.status === "active" ? "fa-toggle-on" : "fa-toggle-off";
+                
+                keyItem.innerHTML = `
+                    <div class="key-info">
+                        <div class="key-value">${key.value}</div>
+                        <div class="key-validity">${validityText}</div>
+                    </div>
+                    <div>
+                        <span class="key-status ${key.status === "active" ? "status-active" : "status-inactive"}">
+                            ${key.status === "active" ? "Active" : "Inactive"}
+                        </span>
+                    </div>
+                    <div class="key-actions">
+                        <button class="btn-sm btn-adjust" data-action="adjust">
+                            <i class="fas fa-clock"></i> Adjust
+                        </button>
+                        <button class="btn-sm ${statusBtnClass}" data-action="toggle-status">
+                            <i class="fas ${statusIcon}"></i> ${statusBtnText}
+                        </button>
+                        <button class="btn-sm btn-delete" data-action="delete">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                `;
+                
+                keysList.appendChild(keyItem);
+            });
+        }
+        
+        // Use event delegation to handle button clicks on the key list
+        // This fixes the issue of buttons not working after a new key is added/list is re-rendered
+        keysList.addEventListener('click', (e) => {
+            const button = e.target.closest('button');
+            if (!button) return; // If the click wasn't on a button, do nothing
+            
+            const keyItem = e.target.closest('.key-item');
+            const keyId = keyItem.dataset.id;
+            const action = button.dataset.action;
+            
+            switch (action) {
+                case 'adjust':
+                    currentKeyId = keyId;
+                    openAdjustModal(keyId);
+                    break;
+                case 'toggle-status':
+                    const key = keys.find(k => k.id === keyId);
+                    if (key.status === "active") {
+                        deactivateKey(keyId);
+                    } else {
+                        currentKeyId = keyId;
+                        openActivateModal(keyId);
+                    }
+                    break;
+                case 'delete':
+                    currentKeyId = keyId;
+                    openDeleteModal(keyId);
+                    break;
+            }
+        });
+        
+        // Format date for display
+        function formatDate(date) {
+            return date.toLocaleDateString() + " " + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        }
+        
+        // Open adjust validity modal
+        function openAdjustModal(keyId) {
+            const key = keys.find(k => k.id === keyId);
+            document.getElementById('adjust-validity').value = key.validity || "";
+            document.getElementById('adjust-unit').value = key.unit;
+            
+            adjustModal.style.display = 'flex';
+            
+            const confirmBtn = document.getElementById('confirm-adjust');
+            // Remove previous event listener to avoid duplicates
+            confirmBtn.onclick = null;
+            confirmBtn.onclick = async () => {
+                const newValidity = parseInt(document.getElementById('adjust-validity').value) || 0;
+                const newUnit = document.getElementById('adjust-unit').value;
+                
+                if (newValidity <= 0 && newUnit !== "permanent") {
+                    showToast("Please enter a positive number for validity", "error");
+                    return;
+                }
+                
+                let expires = null;
+                if (newUnit !== "permanent") {
+                    const now = new Date();
+                    switch (newUnit) {
+                        case "minutes":
+                            expires = new Date(now.getTime() + newValidity * 60000);
+                            break;
+                        case "hours":
+                            expires = new Date(now.getTime() + newValidity * 3600000);
+                            break;
+                        case "days":
+                            expires = new Date(now.getTime() + newValidity * 86400000);
+                            break;
+                        case "months":
+                            expires = new Date(now.getTime() + newValidity * 30 * 86400000);
+                            break;
+                    }
+                    expires = Timestamp.fromDate(expires);
+                }
+                
+                try {
+                    await updateDoc(doc(db, 'licenseKeys', keyId), {
+                        validity: newUnit === "permanent" ? 0 : newValidity,
+                        unit: newUnit,
+                        expires: expires
+                    });
+                    adjustModal.style.display = 'none';
+                    showToast("Key validity updated successfully");
+                } catch (e) {
+                    console.error("Error updating document: ", e);
+                    showToast("Failed to update key validity", "error");
+                }
+            };
+        }
+        
+        // Open activate modal
+        function openActivateModal(keyId) {
+            document.getElementById('activate-validity').value = "";
+            document.getElementById('activate-unit').value = "days";
+            
+            activateModal.style.display = 'flex';
+            
+            const confirmBtn = document.getElementById('confirm-activate');
+            // Remove previous event listener to avoid duplicates
+            confirmBtn.onclick = null;
+            confirmBtn.onclick = async () => {
+                const validity = parseInt(document.getElementById('activate-validity').value) || 1;
+                const unit = document.getElementById('activate-unit').value;
+                
+                if (validity <= 0 && unit !== "permanent") {
+                    showToast("Please enter a positive number for validity", "error");
+                    return;
+                }
+                
+                let expires = null;
+                if (unit !== "permanent") {
+                    const now = new Date();
+                    switch (unit) {
+                        case "minutes":
+                            expires = new Date(now.getTime() + validity * 60000);
+                            break;
+                        case "hours":
+                            expires = new Date(now.getTime() + validity * 3600000);
+                            break;
+                        case "days":
+                            expires = new Date(now.getTime() + validity * 86400000);
+                            break;
+                        case "months":
+                            expires = new Date(now.getTime() + validity * 30 * 86400000);
+                            break;
+                    }
+                    expires = Timestamp.fromDate(expires);
+                }
+                
+                try {
+                    await updateDoc(doc(db, 'licenseKeys', keyId), {
+                        status: "active",
+                        validity: unit === "permanent" ? 0 : validity,
+                        unit: unit,
+                        expires: expires
+                    });
+                    activateModal.style.display = 'none';
+                    showToast("License key activated successfully");
+                } catch (e) {
+                    console.error("Error activating key: ", e);
+                    showToast("Failed to activate key", "error");
+                }
+            };
+        }
+        
+        // Open delete confirmation modal
+        function openDeleteModal(keyId) {
+            deleteModal.style.display = 'flex';
+            
+            const confirmBtn = document.getElementById('confirm-delete');
+            // Remove previous event listener to avoid duplicates
+            confirmBtn.onclick = null;
+            confirmBtn.onclick = async () => {
+                try {
+                    await deleteDoc(doc(db, 'licenseKeys', keyId));
+                    deleteModal.style.display = 'none';
+                    showToast("License key deleted successfully");
+                } catch (e) {
+                    console.error("Error deleting document: ", e);
+                    showToast("Failed to delete key", "error");
+                }
+            };
+        }
+        
+        // Deactivate a key
+        async function deactivateKey(keyId) {
+            try {
+                await updateDoc(doc(db, 'licenseKeys', keyId), {
+                    status: "inactive"
+                });
+                showToast("License key deactivated");
+            } catch (e) {
+                console.error("Error deactivating key: ", e);
+                showToast("Failed to deactivate key", "error");
+            }
+        }
+        
+        // Close modals when clicking cancel or outside
+        document.getElementById('cancel-adjust').addEventListener('click', () => adjustModal.style.display = 'none');
+        document.getElementById('cancel-activate').addEventListener('click', () => activateModal.style.display = 'none');
+        document.getElementById('cancel-delete').addEventListener('click', () => deleteModal.style.display = 'none');
+        document.getElementById('cancel-deleteAll').addEventListener('click', () => deleteAllModal.style.display = 'none');
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === adjustModal) adjustModal.style.display = 'none';
+            if (e.target === activateModal) activateModal.style.display = 'none';
+            if (e.target === deleteModal) deleteModal.style.display = 'none';
+            if (e.target === deleteAllModal) deleteAllModal.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
